@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dycson: Memory of spheres V2</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       CANVAS — confetti / particle celebration
+  ════════════════════════════════════════════ -->
+  <canvas id="celebration-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════
+       SPACE BACKGROUND CANVAS
+  ════════════════════════════════════════════ -->
+  <canvas id="space-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════
+       ONBOARDING MODAL
+  ════════════════════════════════════════════ -->
+  <div id="onboarding-overlay" class="overlay-backdrop" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+    <div class="glass-modal onboarding-modal">
+      <div class="modal-glyph">
+        <svg viewBox="0 0 80 80" width="72" height="72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" stroke="var(--gold-400)" stroke-width="1.5" opacity="0.6"/>
+          <circle cx="40" cy="40" r="24" stroke="var(--gold-400)" stroke-width="1" opacity="0.4"/>
+          <circle cx="40" cy="28" r="8" stroke="var(--sage-300)" stroke-width="1.5"/>
+          <circle cx="54" cy="36" r="8" stroke="var(--sage-300)" stroke-width="1.5"/>
+          <circle cx="54" cy="52" r="8" stroke="var(--sage-300)" stroke-width="1.5"/>
+          <circle cx="40" cy="60" r="8" stroke="var(--sage-300)" stroke-width="1.5"/>
+          <circle cx="26" cy="52" r="8" stroke="var(--sage-300)" stroke-width="1.5"/>
+          <circle cx="26" cy="36" r="8" stroke="var(--sage-300)" stroke-width="1.5"/>
+          <circle cx="40" cy="40" r="8" stroke="var(--gold-300)" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h1 id="onboarding-title" class="modal-title">Dycson: Memory of Spheres V2.</h1>
+      <p class="modal-subtitle">A mindful memory training experience</p>
+
+      <div class="onboarding-tabs" role="tablist">
+        <button class="tab-btn active" role="tab" data-tab="how" aria-selected="true">How to Play</button>
+        <button class="tab-btn" role="tab" data-tab="benefits" aria-selected="false">Benefits</button>
+        <button class="tab-btn" role="tab" data-tab="scoring" aria-selected="false">Scoring</button>
+      </div>
+
+      <div class="tab-content active" id="tab-how">
+        <ol class="instruction-list">
+          <li>
+            <span class="step-num">1</span>
+            <span>Choose your difficulty:each level reveals deeper, more intricate symbols from ancient wisdom traditions.</span>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <span>Tap any card to reveal its hidden symbol. Hold it in your mind as you search for its pair.</span>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <span>A match lets both cards float away in peace. A near-miss gently returns them — no penalties, just patience.</span>
+          </li>
+          <li>
+            <span class="step-num">4</span>
+            <span>Build streaks of consecutive matches to multiply your score and deepen the ambient soundscape.</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="tab-content" id="tab-benefits">
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon">◈</div>
+            <strong>Spatial Memory</strong>
+            <span>Strengthens your ability to remember and recall the positions of objects in your environment.</span>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">⟁</div>
+            <strong>Visual Discrimination</strong>
+            <span>Trains the brain to notice fine differences between complex visual patterns and symbolic forms.</span>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">✦</div>
+            <strong>Focused Attention</strong>
+            <span>The calm, unhurried format encourages deep concentration and mindful, deliberate thought.</span>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">◯</div>
+            <strong>Stress Reduction</strong>
+            <span>No timers, no punishments — pure flow state that activates the parasympathetic nervous system.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-scoring">
+        <div class="scoring-breakdown">
+          <div class="score-row">
+            <div class="score-label">
+              <span class="score-badge base">Base Match</span>
+            </div>
+            <div class="score-value">+100 pts</div>
+            <div class="score-desc">Every successful pair match.</div>
+          </div>
+          <div class="score-row">
+            <div class="score-label">
+              <span class="score-badge streak">Streak ×1.5</span>
+            </div>
+            <div class="score-value">+50%</div>
+            <div class="score-desc">2 consecutive matches. Keeps growing.</div>
+          </div>
+          <div class="score-row">
+            <div class="score-label">
+              <span class="score-badge streak">Streak ×2</span>
+            </div>
+            <div class="score-value">+100%</div>
+            <div class="score-desc">3 consecutive matches.</div>
+          </div>
+          <div class="score-row">
+            <div class="score-label">
+              <span class="score-badge streak">Streak ×3</span>
+            </div>
+            <div class="score-value">+200%</div>
+            <div class="score-desc">4+ consecutive matches — flow state.</div>
+          </div>
+          <div class="score-row">
+            <div class="score-label">
+              <span class="score-badge efficiency">Efficiency</span>
+            </div>
+            <div class="score-value">Up to ×1.5</div>
+            <div class="score-desc">Ratio of pairs found to total moves made.</div>
+          </div>
+          <div class="score-row no-border">
+            <div class="score-label">
+              <span class="score-badge stars">★ Star Rating</span>
+            </div>
+            <div class="score-value">1 – 3</div>
+            <div class="score-desc">Based on your accuracy and efficiency.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-begin" class="btn-primary">Begin Your Journey</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN MENU MODAL
+  ════════════════════════════════════════════ -->
+  <div id="main-menu-overlay" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="main-menu-title">
+    <div class="glass-modal main-menu-modal">
+      <div class="modal-glyph">
+        <svg viewBox="0 0 80 80" width="72" height="72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" stroke="var(--gold-400)" stroke-width="1.5" opacity="0.6"/>
+          <circle cx="40" cy="40" r="24" stroke="var(--gold-400)" stroke-width="1" opacity="0.4"/>
+          <circle cx="40" cy="40" r="8" stroke="var(--gold-300)" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h1 id="main-menu-title" class="modal-title">Dyson: Memory of spheres.</h1>
+      
+      <div class="menu-actions">
+        <button id="btn-menu-start" class="btn-primary">Enter the Sphere</button>
+        <button id="btn-menu-daily" class="btn-secondary">Daily Challenge</button>
+        <button id="btn-menu-scores" class="btn-secondary">Scores</button>
+        <button id="btn-menu-achievements" class="btn-secondary">Achievements</button>
+        <button id="btn-menu-settings" class="btn-secondary">Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCORES MODAL
+  ════════════════════════════════════════════ -->
+  <div id="scores-overlay" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="scores-title">
+    <div class="glass-modal scores-modal">
+      <h2 id="scores-title" class="modal-title">Top Scores</h2>
+      <div class="scores-list" id="scores-list">
+        <!-- Generated by JS -->
+      </div>
+      <div class="modal-actions">
+        <button id="btn-close-scores" class="btn-secondary">Return</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       ACHIEVEMENTS MODAL
+  ════════════════════════════════════════════ -->
+  <div id="achievements-overlay" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="achievements-title">
+    <div class="glass-modal achievements-modal">
+      <h2 id="achievements-title" class="modal-title">Achievements</h2>
+      <div class="achievements-grid" id="achievements-grid">
+        <!-- Generated by JS -->
+      </div>
+      <div class="modal-actions">
+        <button id="btn-close-achievements" class="btn-secondary">Return</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SETTINGS MODAL
+  ════════════════════════════════════════════ -->
+  <div id="settings-overlay" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="glass-modal settings-modal">
+      <h2 id="settings-title" class="modal-title">Settings</h2>
+      <div class="settings-options">
+        <label class="setting-toggle">
+          <span>Ambient Audio & Effects</span>
+          <input type="checkbox" id="toggle-audio" checked>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-close-settings" class="btn-secondary">Return</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       COMPLETION MODAL
+  ════════════════════════════════════════════ -->
+  <div id="completion-overlay" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="completion-title">
+    <div class="glass-modal completion-modal">
+      <div class="completion-stars" id="completion-stars" aria-label="Star rating"></div>
+      <h2 id="completion-title" class="completion-title">Peaceful Mind</h2>
+      <p id="completion-subtitle" class="completion-subtitle"></p>
+
+      <div class="completion-stats">
+        <div class="stat-item">
+          <span class="stat-value" id="stat-score">0</span>
+          <span class="stat-label">Score</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-moves">0</span>
+          <span class="stat-label">Moves</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-accuracy">0%</span>
+          <span class="stat-label">Accuracy</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-streak">0</span>
+          <span class="stat-label">Best Streak</span>
+        </div>
+      </div>
+
+      <div class="completion-actions">
+        <button id="btn-replay" class="btn-primary">Play Again</button>
+        <button id="btn-next-level" class="btn-secondary">Next Level</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN GAME INTERFACE
+  ════════════════════════════════════════════ -->
+  <div id="game-container" class="game-container hidden">
+
+    <!-- Header -->
+    <header class="game-header">
+      <div class="header-brand">
+        <span class="brand-glyph">◈</span>
+        <span class="brand-name">Dyson: Memory of spheres.</span>
+      </div>
+
+      <div class="header-stats">
+        <div class="hud-pill">
+          <span class="hud-label">Score</span>
+          <span class="hud-value" id="hud-score">0</span>
+        </div>
+        <div class="hud-pill streak-pill" id="streak-pill">
+          <span class="hud-label">Streak</span>
+          <span class="hud-value" id="hud-streak">0</span>
+          <span class="streak-multiplier" id="streak-multiplier"></span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">Moves</span>
+          <span class="hud-value" id="hud-moves">0</span>
+        </div>
+        <button id="btn-back-menu" class="btn-secondary" style="padding: 0.35rem 0.65rem; min-width: auto; font-size: 0.8rem;">Menu</button>
+      </div>
+
+      <div class="header-controls">
+        <button id="btn-mute" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="hidden">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+        <button id="btn-restart" class="icon-btn" aria-label="Restart game" title="Restart">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Level selector -->
+    <nav class="level-nav" aria-label="Difficulty level">
+      <button class="level-btn active" data-level="1" aria-pressed="true">
+        <span class="level-name">Serenity</span>
+        <span class="level-detail">4×3 · Sacred Geometry</span>
+      </button>
+      <button class="level-btn" data-level="2" aria-pressed="false">
+        <span class="level-name">Clarity</span>
+        <span class="level-detail">4×4 · Jungian Archetypes</span>
+      </button>
+      <button class="level-btn" data-level="3" aria-pressed="false">
+        <span class="level-name">Transcendence</span>
+        <span class="level-detail">6×4 · Advanced Geometry</span>
+      </button>
+      <button class="level-btn" data-level="4" aria-pressed="false">
+        <span class="level-name">Harmony</span>
+        <span class="level-detail">5×4 · Esoteric Traditions</span>
+      </button>
+      <button class="level-btn" data-level="5" aria-pressed="false">
+        <span class="level-name">Awakening</span>
+        <span class="level-detail">6×5 · Wisdom Traditions</span>
+      </button>
+      <button class="level-btn" data-level="6" aria-pressed="false">
+        <span class="level-name">Infinity</span>
+        <span class="level-detail">7×6 · Cosmic Consciousness</span>
+      </button>
+    </nav>
+
+    <!-- Pairs remaining -->
+    <div class="pairs-bar">
+      <div class="pairs-track" id="pairs-track" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <!-- Card board -->
+    <main class="board-wrapper">
+      <div id="card-board" class="card-board" role="main" aria-label="Memory card board"></div>
+    </main>
+
+    <!-- Streak fanfare banner -->
+    <div id="streak-banner" class="streak-banner hidden" aria-live="assertive"></div>
+
+    <!-- Footer -->
+    <footer class="game-footer">
+      <p>Made by Nana Kwame Dickson</p>
+    </footer>
+
+  </div><!-- /game-container -->
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(registration => console.log('ServiceWorker registration successful with scope: ', registration.scope))
+          .catch(err => console.log('ServiceWorker registration failed: ', err));
+      });
+    }
+  </script>
+</body>
+</html>
